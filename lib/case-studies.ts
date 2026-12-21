@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Lawyering",
     summary:
       "A workspace for law firms and individual practitioners: cases, engagements, documents, billing and client communication in one place.",
-    highlights: ["In production since June 2026", "22 modules", "2,000+ automated tests"],
+    highlights: ["In production since June 2026", "25 modules", "3,000+ automated tests"],
     role: "Solo engineer, building with AI agents",
     period: "2026 – present",
     goal: "Turn the paperwork of legal practice into a digital workspace. The founder, a lawyer, wanted a Slack for law firms, where firms manage their cases, engagements, documents and clients in one secure place.",
@@ -91,12 +91,12 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Billing that matches how firms get paid",
-        body: "PayTrack has no payment gateway. A recurring record holds every period: a renewal adds the next period's invoices to the same record, so history and totals stay in one place. Invoices are in naira or US dollars, and reports never add the two together.",
+        body: "Clients can pay online on Paystack, Flutterwave or Stripe's own page, straight into the firm's account, so card details never reach Lawyering. A recurring record holds every period: a renewal adds the next period's invoices to the same record, so history and totals stay in one place. Invoices are in naira or US dollars, and reports never add the two together.",
       },
     ],
     result: [
       "In production since June 2026, with Cases and Engagements, Drive, PayTrack billing, StaffTrack, e-signatures, and Google Calendar and Google Drive integration.",
-      "The latest release, in October 2026, added automatic retainer renewals and billing in naira or US dollars.",
+      "Later releases added automatic retainer renewals, billing in naira or US dollars, and online payment.",
       "Built by one engineer working with agents since May 2026, under the guardrails described in the agent-contract, repo-memory and change-evidence case studies.",
     ],
     stack: ["PHP 8.4", "Laravel", "Inertia", "React", "TypeScript", "Tailwind", "Pest"],
@@ -268,8 +268,8 @@ export const caseStudies: CaseStudy[] = [
         body: "For the next cycle the programme asked that each worker see only the beneficiaries they registered. Ownership is keyed to the record's immutable creator, not the team code, which isn't stored on records and changes when teams are reshuffled. Likely duplicates found by fuzzy search warn rather than block: an accepted trade-off that catches a worker re-registering their own beneficiary, but not one registered by another team.",
       },
       {
-        title: "Test each build before partners do",
-        body: "Partners kept finding issues that internal QA had passed, so each campaign build now goes through a Nigeria release test script after eGov QA and before it reaches a partner.",
+        title: "A second check before partners",
+        body: "I wrote a Nigeria release test script, based on how campaigns run in the field, for builds to go through after QA and before they reach a partner.",
       },
       {
         title: "A gate before every go-live",
@@ -346,7 +346,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Move determinism out of the model",
-        body: "The repository declares roles, each with a path scope. In a Claude Code session, hooks check every file write against the active role before it happens and block writes outside its scope, or to the contract itself.",
+        body: "The repository declares roles, each with a path scope. In a Claude Code session, hooks check every file edit against the active role before it happens and block edits outside its scope, or to the contract itself. Shell commands can still get past the hooks, so they are a speed bump and the merge check is the gate.",
       },
       {
         title: "Memory lives in the repo",

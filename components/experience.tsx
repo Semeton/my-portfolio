@@ -8,7 +8,7 @@ export const experiences = [
     role: "Hub Software Engineer, West Africa (Contract)",
     period: "Jun 2026 – present",
     description:
-      "Bridge between country programme teams and the platform engineering team on DIGIT HCM, the open-source platform running national health campaigns: malaria (SMC and ITN) in Nigeria, and immunisation in Namibia.",
+      "Bridge between country programme teams and the platform engineering team on DIGIT HCM, the open-source platform used for malaria campaigns (SMC and ITN) in Nigeria.",
     details: [
       "Supported SMC and ITN campaigns across Abuja, Bauchi, Taraba and Borno, including on-site field support",
       "Diagnosed why field workers were locked out of working days: activity records were judged by server sync time instead of on-device creation time, so late-synced work counted against the next day's quota and skewed attendance-based payment. Documented the root cause and the fix requirement, and the state-wide stopgap that kept workers recording",

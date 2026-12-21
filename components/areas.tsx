@@ -21,7 +21,7 @@ const areas: Area[] = [
     kicker: "Banks & enterprise SaaS",
     title: "Multi-tenant platforms",
     outcome:
-      "By the time I left Zercom in 2024, one codebase served First Bank, Wema Bank, FCMB, PremiumTrust Bank and Seven-Up Bottling Company, with over 35,000 production users, where each client used to run its own copy. Lawyering, built solo with agents, has been in production since June 2026: 22 modules, over 2,000 tests.",
+      "By the time I left Zercom in 2024, one codebase served First Bank, Wema Bank, FCMB, PremiumTrust Bank and Seven-Up Bottling Company, with over 35,000 production users, where each client used to run its own copy. Lawyering, built solo with agents, has been in production since June 2026: 25 modules, over 3,000 tests.",
     goal: "Sell one product to many organisations, each with its own branding, rules and infrastructure, without keeping a codebase per client.",
     body: "Lawyering gives law firms and individual practitioners each an isolated workspace for their staff and clients. Tangerine365 separates tenants by subdomain or by ID. At Seamless Technologies I work on tenant isolation for a multi-tenant HR suite.",
     caseStudies: [
@@ -57,7 +57,7 @@ const areas: Area[] = [
     outcome:
       "Three open source npm packages, and a review gate for an AI agent fleet at work. In my experiment, where a rule lived only in a decision record, agents asked to purge old orders hard-deleted them in 4 of 4 runs without it and kept the order numbers in 3 of 3 with it.",
     goal: "Get the speed of AI coding agents on production codebases without losing control of what they change.",
-    body: "One package for each point where an agent's work can go wrong. agent-contract blocks any write outside the task's scope before it lands. repo-memory keeps the reasons behind the code as records that CI checks and only a human can accept. change-evidence reads every pull request as data and tells the reviewer where to look. I build Lawyering under all three. At Seamless Technologies I built the review gate between our engineers and the company's AI agent fleet.",
+    body: "One package for each point where an agent's work can go wrong. agent-contract blocks file edits outside the agent's role before they land. repo-memory keeps the reasons behind the code as records that CI checks and only a human can accept. change-evidence reads every pull request as data and tells the reviewer where to look. I build Lawyering under all three. At Seamless Technologies I built the review gate between our engineers and the company's AI agent fleet.",
     caseStudies: [
       { label: "Fleet review gate", href: "/projects/fleet-gate" },
       { label: "agent-contract", href: "/projects/agent-contract" },
