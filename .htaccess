@@ -1,0 +1,16 @@
+# Next.js exports each page as a file: /work is work.html.
+# Without these rules, opening or reloading /work directly gives a 404.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never serve the Git folder the host deploys from.
+  RewriteRule ^\.git(/|$) - [F,L]
+
+  # /work, /work/ and /projects/lawyering are served from the matching .html file.
+  # This also covers /projects, which is both a page and a folder.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ /$1.html [L]
+</IfModule>
