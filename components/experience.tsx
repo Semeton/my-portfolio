@@ -11,9 +11,9 @@ export const experiences = [
       "Bridge between country programme teams and the platform engineering team on DIGIT HCM, the open-source platform used for malaria campaigns (SMC and ITN) in Nigeria.",
     details: [
       "Supported SMC and ITN campaigns across Abuja, Bauchi, Taraba and Borno, including on-site field support",
-      "Diagnosed why field workers were locked out of working days: activity records were judged by server sync time instead of on-device creation time, so late-synced work counted against the next day's quota and skewed attendance-based payment. Documented the root cause and the fix requirement, and the state-wide stopgap that kept workers recording",
+      "Diagnosed why field workers were locked out of working days: activity records were judged by server sync time instead of on-device creation time, so late-synced work counted against the next day's quota. Documented the root cause and the fix requirement, and the state-wide stopgap that kept workers recording",
       "Contributed to the stock-reconciliation design for an ITN distribution pilot: partial receipts, auto-returned shortfalls, and in-transit vs lost states in an offline-first ledger",
-      "Sizing infrastructure and support staffing for a 2027–29 multi-state campaign programme (11 states, ~27M target population)",
+      "Sizing infrastructure and support staffing for multi-year, multi-state campaign programmes",
       "Responsible for the technical go-live gate on campaigns: requirements, dashboards and reports, infrastructure, audit trails and error logging checked before training and go-live",
       "Shadowed Namibia's national measles-rubella and polio vaccination campaign (November 2026) with WHO AFRO and the WHO country office in Oshana and Omusati, including a border transit post: mapped the national reporting chain from paper tally to national dashboard, demonstrated digital capture to campaign staff, and sent blocking gaps back to the platform team",
     ],

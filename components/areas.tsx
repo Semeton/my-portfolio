@@ -45,7 +45,7 @@ const areas: Area[] = [
     kicker: "National health campaigns",
     title: "Offline-first data systems",
     outcome:
-      "Found why field workers were locked out of days they had worked: activity records were judged by when they synced, not when they were created, so late syncs counted against the next day's cap. Now sizing infrastructure and support staffing for a 2027–29 programme across 11 states (~27M people).",
+      "Found why field workers were locked out of days they had worked: activity records were judged by when they synced, not when they were created, so late syncs counted against the next day's cap. I also own the technical go-live gate for campaigns.",
     goal: "Field workers in malaria campaigns get credited and paid for the days they actually worked, even when their phones sync late.",
     body: "On contract with eGov Foundation I support DIGIT HCM, the platform behind Nigeria's health campaigns, across Abuja, Bauchi, Taraba and Borno. In November 2026 I joined WHO teams in northern Namibia, as eGov's observer, to shadow the national measles-rubella and polio vaccination campaign.",
     caseStudies: [{ label: "DIGIT HCM campaign support", href: "/projects/digit-hcm" }],

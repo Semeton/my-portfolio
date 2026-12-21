@@ -118,7 +118,6 @@ export const caseStudies: CaseStudy[] = [
       "Days before one bank's go-live, its infrastructure team required SQL Server. The previous vendor had abandoned a separate SQL Server fork because it couldn't keep two repositories in sync.",
       "The codebase was vanilla PHP with no framework, and the deadline ruled out adopting one. Every piece of infrastructure a framework would provide, from queues and scheduling to the database dispatcher and theming, we had to build ourselves. That is what made it hard to architect at scale.",
     ],
-    diagram: "tangerine365",
     decisions: [
       {
         title: "Shrink to a core, then rebuild upward",
@@ -138,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Size and design each deployment",
-        body: "I wrote the infrastructure sizing and deployment architecture for each client. First Bank's on-premise build runs external load balancer → two proxying web servers → internal load balancer → two app servers → central SQL Server.",
+        body: "I wrote the infrastructure sizing and deployment architecture for each client. The hardest was First Bank's three-tier, on-premise build, designed to the bank's own infrastructure requirements.",
       },
     ],
     result: [
@@ -257,7 +256,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Judge a record by when it happened, not when it arrived",
-        body: "The server dated each activity by when it synced, not when the phone created it. A worker who synced a day late had yesterday's visits counted against today's cap, hit the limit and was locked out, and because days worked are inferred from those dates, payment was skewed too. The fix requirement: take the activity date from the device's creation time and keep sync time for audit.",
+        body: "The server dated each activity by when it synced, not when the phone created it. A worker who synced a day late had yesterday's visits counted against today's cap, hit the limit and was locked out, and days worked are inferred from those same dates. The fix requirement: take the activity date from the device's creation time and keep sync time for audit.",
       },
       {
         title: "Unblock the field first, change the model second",
