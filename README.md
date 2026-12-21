@@ -1,6 +1,6 @@
 # semeton.xyz
 
-Personal site of Semeton Balogun, a backend and systems engineer moving into solutions architecture.
+Personal site of Semeton Balogun, a backend engineer specialising in AI reliability.
 
 Live site: [https://semeton.xyz](https://semeton.xyz)
 

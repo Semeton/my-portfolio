@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Lawyering",
     summary:
       "A workspace for law firms and individual practitioners: cases, engagements, documents, billing and client communication in one place.",
-    highlights: ["In production since June 2026", "22 modules", "2,000+ automated tests"],
+    highlights: ["In production since June 2026", "25 modules", "3,000+ automated tests"],
     role: "Solo engineer, building with AI agents",
     period: "2026 – present",
     goal: "Turn the paperwork of legal practice into a digital workspace. The founder, a lawyer, wanted a Slack for law firms, where firms manage their cases, engagements, documents and clients in one secure place.",
@@ -91,16 +91,63 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Billing that matches how firms get paid",
-        body: "PayTrack has no payment gateway. A recurring record holds every period: a renewal adds the next period's invoices to the same record, so history and totals stay in one place. Invoices are in naira or US dollars, and reports never add the two together.",
+        body: "Clients can pay online on Paystack, Flutterwave or Stripe's own page, straight into the firm's account, so card details never reach Lawyering. A recurring record holds every period: a renewal adds the next period's invoices to the same record, so history and totals stay in one place. Invoices are in naira or US dollars, and reports never add the two together.",
       },
     ],
     result: [
       "In production since June 2026, with Cases and Engagements, Drive, PayTrack billing, StaffTrack, e-signatures, and Google Calendar and Google Drive integration.",
-      "The latest release, in October 2026, added automatic retainer renewals and billing in naira or US dollars.",
+      "Later releases added automatic retainer renewals, billing in naira or US dollars, and online payment.",
       "Built by one engineer working with agents since May 2026, under the guardrails described in the agent-contract, repo-memory and change-evidence case studies.",
     ],
     stack: ["PHP 8.4", "Laravel", "Inertia", "React", "TypeScript", "Tailwind", "Pest"],
     link: "https://lawyering.cloud",
+    essays: [],
+  },
+  {
+    slug: "lawyering-ai",
+    title: "Lawyering's AI layer",
+    summary:
+      "AI help for lawyers where every claim cites a record, and code, not the model, decides whether anyone sees it.",
+    highlights: ["Built and tested, not yet switched on for firms", "300+ automated tests", "Works across hosted and self-hosted models"],
+    role: "Solo engineer, building with AI agents",
+    period: "2026 – present",
+    goal: "Help lawyers understand a case quickly, answer questions about it and prepare first drafts, without a wrong fact reaching a client or one firm's case reaching another.",
+    context: [
+      "A wrong answer with a citation is worse than no answer: a lawyer may act on it.",
+      "Case files are confidential. Showing one firm's records to another is the worst failure this layer could have.",
+      "Models and providers change quickly, and some firms will want theirs self-hosted.",
+    ],
+    decisions: [
+      {
+        title: "Check the output in code, not in the prompt",
+        body: "Before anyone sees an answer, a validator with no model in it checks that it matches a fixed schema, that every claim cites a record the model was given, and that each date, amount, case number and recognisable party name appears in the records cited. A failed answer gets one retry with the failures fed back, then a refusal.",
+      },
+      {
+        title: "Name the firm in every query",
+        body: "Model runs happen in background jobs, where no one is signed in to scope a query by default. So the code that gathers context filters on the firm explicitly and checks each record again. A record from another firm stops the run.",
+      },
+      {
+        title: "Refuse before spending",
+        body: "If there are too few records to answer from, or the firm has used its monthly allowance, the run stops before the model is called.",
+      },
+      {
+        title: "The model prepares, a person confirms",
+        body: "Assist can draft a task, a court date or a bill, but nothing changes until someone confirms it. Confirming runs the same action, with the same permission checks, as doing it by hand.",
+      },
+      {
+        title: "Providers are replaceable, policy is not",
+        body: "Hosted and self-hosted models sit behind one interface. A router drops any provider that doesn't meet the confidentiality policy, and if none does, the run fails rather than falling back to an unsafe one. Phone, ID and account numbers are masked before any call.",
+      },
+      {
+        title: "Test for leaks on purpose",
+        body: "An evaluation command asks a real model fixed questions about seeded cases, including a second firm with a look-alike case. It passes only if every answer clears the validator, holds the expected facts and leaks nothing.",
+      },
+    ],
+    result: [
+      "Built, with over 300 automated tests of its own. It stays off until the provider and data-protection checks are done, and each firm then has to opt in.",
+      "I haven't published evaluation scores yet, so this shows how the system is controlled, not how accurate it is.",
+    ],
+    stack: ["PHP 8.4", "Laravel", "JSON Schema", "Ollama", "Claude", "OpenAI", "Pest"],
     essays: [],
   },
   {
@@ -118,7 +165,6 @@ export const caseStudies: CaseStudy[] = [
       "Days before one bank's go-live, its infrastructure team required SQL Server. The previous vendor had abandoned a separate SQL Server fork because it couldn't keep two repositories in sync.",
       "The codebase was vanilla PHP with no framework, and the deadline ruled out adopting one. Every piece of infrastructure a framework would provide, from queues and scheduling to the database dispatcher and theming, we had to build ourselves. That is what made it hard to architect at scale.",
     ],
-    diagram: "tangerine365",
     decisions: [
       {
         title: "Shrink to a core, then rebuild upward",
@@ -138,7 +184,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Size and design each deployment",
-        body: "I wrote the infrastructure sizing and deployment architecture for each client. First Bank's on-premise build runs external load balancer → two proxying web servers → internal load balancer → two app servers → central SQL Server.",
+        body: "I wrote the infrastructure sizing and deployment architecture for each client. The hardest was First Bank's three-tier, on-premise build, designed to the bank's own infrastructure requirements.",
       },
     ],
     result: [
@@ -257,7 +303,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Judge a record by when it happened, not when it arrived",
-        body: "The server dated each activity by when it synced, not when the phone created it. A worker who synced a day late had yesterday's visits counted against today's cap, hit the limit and was locked out, and because days worked are inferred from those dates, payment was skewed too. The fix requirement: take the activity date from the device's creation time and keep sync time for audit.",
+        body: "The server dated each activity by when it synced, not when the phone created it. A worker who synced a day late had yesterday's visits counted against today's cap, hit the limit and was locked out, and days worked are inferred from those same dates. The fix requirement: take the activity date from the device's creation time and keep sync time for audit.",
       },
       {
         title: "Unblock the field first, change the model second",
@@ -268,8 +314,8 @@ export const caseStudies: CaseStudy[] = [
         body: "For the next cycle the programme asked that each worker see only the beneficiaries they registered. Ownership is keyed to the record's immutable creator, not the team code, which isn't stored on records and changes when teams are reshuffled. Likely duplicates found by fuzzy search warn rather than block: an accepted trade-off that catches a worker re-registering their own beneficiary, but not one registered by another team.",
       },
       {
-        title: "Test each build before partners do",
-        body: "Partners kept finding issues that internal QA had passed, so each campaign build now goes through a Nigeria release test script after eGov QA and before it reaches a partner.",
+        title: "A second check before partners",
+        body: "I wrote a Nigeria release test script, based on how campaigns run in the field, for builds to go through after QA and before they reach a partner.",
       },
       {
         title: "A gate before every go-live",
@@ -346,7 +392,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Move determinism out of the model",
-        body: "The repository declares roles, each with a path scope. In a Claude Code session, hooks check every file write against the active role before it happens and block writes outside its scope, or to the contract itself.",
+        body: "The repository declares roles, each with a path scope. In a Claude Code session, hooks check every file edit against the active role before it happens and block edits outside its scope, or to the contract itself. Shell commands can still get past the hooks, so they are a speed bump and the merge check is the gate.",
       },
       {
         title: "Memory lives in the repo",

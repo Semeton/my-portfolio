@@ -15,8 +15,9 @@ export default function Hero() {
             Semeton Balogun
           </h1>
           <p className="mt-3 text-lg">
-            Backend and systems engineer. I design multi-tenant platforms and
-            the infrastructure they run on.
+            Backend engineer specialising in AI reliability. I build the
+            guardrails, checks and review gates that let teams use AI models and
+            coding agents without losing control.
           </p>
         </div>
         <Image
@@ -56,7 +57,7 @@ export default function Hero() {
       </p>
 
       <p className="mt-4 leading-relaxed">
-        Open to lead roles in solutions architecture or agent governance.
+        Open to lead roles in AI reliability, evaluation and agent governance.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
