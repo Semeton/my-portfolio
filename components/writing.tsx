@@ -96,7 +96,7 @@ export function Writing({ limit }: { limit?: number }) {
           href={limit ? "https://semeton.substack.com/archive" : "https://semeton.substack.com/subscribe"}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[hsl(var(--brand))] hover:underline underline-offset-4"
+          className="inline-block py-1.5 text-[hsl(var(--brand))] hover:underline underline-offset-4"
         >
           {limit ? "All writing on Substack →" : "Subscribe on Substack"}
         </a>

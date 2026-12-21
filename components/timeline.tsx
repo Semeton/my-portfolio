@@ -24,7 +24,7 @@ export default function Timeline() {
       <p className="mt-4 text-sm">
         <Link
           href="/work"
-          className="text-[hsl(var(--brand))] hover:underline underline-offset-4"
+          className="inline-block py-1.5 text-[hsl(var(--brand))] hover:underline underline-offset-4"
         >
           Full work history →
         </Link>

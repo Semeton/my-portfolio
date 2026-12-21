@@ -1,7 +1,7 @@
 import Section from "@/components/section";
 
 const linkClass =
-  "text-[hsl(var(--brand))] hover:underline underline-offset-4";
+  "inline-block py-1.5 text-[hsl(var(--brand))] hover:underline underline-offset-4";
 
 export default function OpenTo() {
   return (

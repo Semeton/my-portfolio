@@ -442,7 +442,57 @@ function ChangeEvidenceDiagram() {
   );
 }
 
+function AnswerCheckDiagram() {
+  const id = "arrow-answer-check";
+  return (
+    <Frame
+      id={id}
+      height={398}
+      title="How an AI answer is checked in Lawyering: one firm's records go to the model, a validator checks the claims, a failure is retried once and then refused, and a person confirms before anything changes"
+    >
+      <Box x={110} y={8} width={180} height={46} title="One firm's records" note="ID numbers masked" />
+      <Arrow id={id} points={[[200, 54], [200, 84]]} />
+      <Box x={110} y={86} width={180} height={46} title="Model" note="hosted or self-hosted" />
+      <Arrow id={id} points={[[200, 132], [200, 164]]} />
+      <Label x={190} y={152} anchor="end">
+        claims with sources
+      </Label>
+      <Box
+        x={60}
+        y={166}
+        width={280}
+        height={56}
+        title="Validator: plain code, no AI"
+        note="format · sources · dates · amounts · names"
+        accent
+      />
+      <Arrow id={id} points={[[340, 194], [374, 194], [374, 109], [292, 109]]} />
+      <Label x={366} y={152} anchor="end">
+        one retry
+      </Label>
+      <Arrow id={id} points={[[114, 222], [114, 262]]} />
+      <Label x={124} y={247}>
+        passes
+      </Label>
+      <Arrow id={id} points={[[298, 222], [298, 262]]} />
+      <Label x={288} y={247} anchor="end">
+        fails again
+      </Label>
+      <Box x={24} y={264} width={180} height={46} title="Shown to the lawyer" note="with its sources" />
+      <Box x={224} y={264} width={148} height={46} title="Refused" note="with a reason" />
+      <Arrow id={id} points={[[114, 310], [114, 342]]} />
+      <Box x={24} y={344} width={180} height={46} title="Person confirms" note="before anything changes" />
+    </Frame>
+  );
+}
+
 export const diagrams = {
+  "answer-check": {
+    label: "How an answer is checked",
+    caption:
+      "The model only suggests. Code decides what a lawyer sees, and a person decides what changes.",
+    Diagram: AnswerCheckDiagram,
+  },
   "fleet-gate": {
     label: "Architecture",
     caption:
