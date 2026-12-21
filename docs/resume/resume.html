@@ -42,7 +42,7 @@
 
 <header>
   <h1>Semeton Balogun</h1>
-  <p class="headline">Backend and systems engineer, moving into solutions architecture</p>
+  <p class="headline">Backend engineer specialising in AI reliability</p>
   <p class="contact">
     <span>Lagos, Nigeria</span>
     <span><a href="mailto:balogunsemeton@gmail.com">balogunsemeton@gmail.com</a></span>
@@ -57,7 +57,7 @@
   Backend and systems engineer with six years in production: multi-tenant platforms for banks and enterprise SaaS,
   offline-first data for national health campaigns, and governance for AI coding agents. I start from the business
   goal: sizing infrastructure, designing deployments inside enterprise networks, and representing engineering with
-  stakeholders. My current research is on agent governance: guardrails and repository memory for coding agents.
+  stakeholders. My current focus is AI reliability: guardrails, checks and review gates for models and coding agents.
 </p>
 
 <h2>Experience</h2>
@@ -114,7 +114,7 @@
 
 <h2>Selected projects and research</h2>
 <div class="grid">
-  <div class="item"><b>Lawyering</b><p>Workspace for law firms and individual practitioners, built agent-first as a modular monolith of 25 Laravel modules with tenant scoping, encrypted file sharing and online payment. In production since June 2026, with over 3,000 automated tests.</p></div>
+  <div class="item"><b>Lawyering</b><p>Workspace for law firms and individual practitioners, built agent-first as a modular monolith of 25 Laravel modules with tenant scoping, encrypted file sharing and online payment. In production since June 2026, with over 3,000 automated tests. Its AI layer, built but not yet switched on for firms, checks every claim against cited records in code.</p></div>
   <div class="item"><b>agent-contract</b><p>npm CLI for repository rules: Claude Code hooks block file edits outside a role's scope, and a CI check fails any pull request that touches a sensitive path without a recorded decision. In daily use on Lawyering.</p></div>
   <div class="item"><b>repo-memory</b><p>npm package for decision records that coding agents read by file scope, that CI checks against the code, and that only a human can accept. In its experiment, agents without memory hard-deleted orders in 4 of 4 runs; with a record, 3 of 3 kept them. 136 records on Lawyering, 132 accepted after human review.</p></div>
   <div class="item"><b>change-evidence</b><p>npm package that reads a pull request's routes, schema, dependencies and CI changes as data, never running the code, and assigns a review priority. Policies for Laravel and Next.js/Prisma, studied on BookStack and Documenso, which it was never tuned on.</p></div>

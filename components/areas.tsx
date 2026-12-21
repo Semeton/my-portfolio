@@ -18,6 +18,31 @@ const essay = (item: Essay): Reading => ({ ...item, kind: "Essay" });
 
 const areas: Area[] = [
   {
+    kicker: "AI reliability",
+    title: "Guardrails for AI models and agents",
+    outcome:
+      "Three open source npm packages, and a review gate for an AI agent fleet at work. In my experiment, where a rule lived only in a decision record, agents asked to purge old orders hard-deleted them in 4 of 4 runs without it and kept the order numbers in 3 of 3 with it.",
+    goal: "Get the speed of AI models and coding agents in production without losing control of what they say or change.",
+    body: "One package for each point where an agent's work can go wrong. agent-contract blocks file edits outside the agent's role before they land. repo-memory keeps the reasons behind the code as records that CI checks and only a human can accept. change-evidence reads every pull request as data and tells the reviewer where to look. I build Lawyering under all three, and its own AI layer, built but not yet live, checks every answer in code before showing it. At Seamless Technologies I built the review gate between our engineers and the company's AI agent fleet.",
+    caseStudies: [
+      { label: "Lawyering's AI layer", href: "/projects/lawyering-ai" },
+      { label: "Fleet review gate", href: "/projects/fleet-gate" },
+      { label: "agent-contract", href: "/projects/agent-contract" },
+      { label: "repo-memory", href: "/projects/repo-memory" },
+      { label: "change-evidence", href: "/projects/change-evidence" },
+    ],
+    reading: [
+      {
+        kind: "Talk",
+        label: "Engineering Memory for AI Coding Agents (PHP Talks Lagos)",
+        link: "https://docs.google.com/presentation/d/1E58OnIoIlSkVlJRUSPuiKE2wjXhqHBivirl7jXOPZN4/edit?usp=sharing",
+      },
+      essay(essays.repositoryMemory),
+      essay(essays.beyondPrompts),
+      essay(essays.understanding),
+    ],
+  },
+  {
     kicker: "Banks & enterprise SaaS",
     title: "Multi-tenant platforms",
     outcome:
@@ -50,30 +75,6 @@ const areas: Area[] = [
     body: "On contract with eGov Foundation I support DIGIT HCM, the platform behind Nigeria's health campaigns, across Abuja, Bauchi, Taraba and Borno. In November 2026 I joined WHO teams in northern Namibia, as eGov's observer, to shadow the national measles-rubella and polio vaccination campaign.",
     caseStudies: [{ label: "DIGIT HCM campaign support", href: "/projects/digit-hcm" }],
     reading: [],
-  },
-  {
-    kicker: "Agent governance",
-    title: "Guardrails for AI coding agents",
-    outcome:
-      "Three open source npm packages, and a review gate for an AI agent fleet at work. In my experiment, where a rule lived only in a decision record, agents asked to purge old orders hard-deleted them in 4 of 4 runs without it and kept the order numbers in 3 of 3 with it.",
-    goal: "Get the speed of AI coding agents on production codebases without losing control of what they change.",
-    body: "One package for each point where an agent's work can go wrong. agent-contract blocks file edits outside the agent's role before they land. repo-memory keeps the reasons behind the code as records that CI checks and only a human can accept. change-evidence reads every pull request as data and tells the reviewer where to look. I build Lawyering under all three. At Seamless Technologies I built the review gate between our engineers and the company's AI agent fleet.",
-    caseStudies: [
-      { label: "Fleet review gate", href: "/projects/fleet-gate" },
-      { label: "agent-contract", href: "/projects/agent-contract" },
-      { label: "repo-memory", href: "/projects/repo-memory" },
-      { label: "change-evidence", href: "/projects/change-evidence" },
-    ],
-    reading: [
-      {
-        kind: "Talk",
-        label: "Engineering Memory for AI Coding Agents (PHP Talks Lagos)",
-        link: "https://docs.google.com/presentation/d/1E58OnIoIlSkVlJRUSPuiKE2wjXhqHBivirl7jXOPZN4/edit?usp=sharing",
-      },
-      essay(essays.repositoryMemory),
-      essay(essays.beyondPrompts),
-      essay(essays.understanding),
-    ],
   },
 ];
 
@@ -117,10 +118,10 @@ export default function Areas() {
     <Section id="areas" title="What I work on">
       <p className="mb-10 leading-relaxed text-muted-foreground">
         Four areas, one concern: systems that stay correct under real
-        constraints. Tenant isolation keeps one client&apos;s data from another.
+        constraints. Guardrails keep AI models and agents predictable. Tenant
+        isolation keeps one client&apos;s data from another.
         Deployment design works within a budget and a bank&apos;s rules. Offline
-        sync keeps records right on unreliable networks. Agent guardrails keep
-        non-deterministic tools predictable.
+        sync keeps records right on unreliable networks.
       </p>
       <div className="space-y-10">
         {areas.map((area) => (

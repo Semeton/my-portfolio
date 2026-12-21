@@ -104,6 +104,53 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
   {
+    slug: "lawyering-ai",
+    title: "Lawyering's AI layer",
+    summary:
+      "AI help for lawyers where every claim cites a record, and code, not the model, decides whether anyone sees it.",
+    highlights: ["Built and tested, not yet switched on for firms", "300+ automated tests", "Works across hosted and self-hosted models"],
+    role: "Solo engineer, building with AI agents",
+    period: "2026 – present",
+    goal: "Help lawyers understand a case quickly, answer questions about it and prepare first drafts, without a wrong fact reaching a client or one firm's case reaching another.",
+    context: [
+      "A wrong answer with a citation is worse than no answer: a lawyer may act on it.",
+      "Case files are confidential. Showing one firm's records to another is the worst failure this layer could have.",
+      "Models and providers change quickly, and some firms will want theirs self-hosted.",
+    ],
+    decisions: [
+      {
+        title: "Check the output in code, not in the prompt",
+        body: "Before anyone sees an answer, a validator with no model in it checks that it matches a fixed schema, that every claim cites a record the model was given, and that each date, amount, case number and recognisable party name appears in the records cited. A failed answer gets one retry with the failures fed back, then a refusal.",
+      },
+      {
+        title: "Name the firm in every query",
+        body: "Model runs happen in background jobs, where no one is signed in to scope a query by default. So the code that gathers context filters on the firm explicitly and checks each record again. A record from another firm stops the run.",
+      },
+      {
+        title: "Refuse before spending",
+        body: "If there are too few records to answer from, or the firm has used its monthly allowance, the run stops before the model is called.",
+      },
+      {
+        title: "The model prepares, a person confirms",
+        body: "Assist can draft a task, a court date or a bill, but nothing changes until someone confirms it. Confirming runs the same action, with the same permission checks, as doing it by hand.",
+      },
+      {
+        title: "Providers are replaceable, policy is not",
+        body: "Hosted and self-hosted models sit behind one interface. A router drops any provider that doesn't meet the confidentiality policy, and if none does, the run fails rather than falling back to an unsafe one. Phone, ID and account numbers are masked before any call.",
+      },
+      {
+        title: "Test for leaks on purpose",
+        body: "An evaluation command asks a real model fixed questions about seeded cases, including a second firm with a look-alike case. It passes only if every answer clears the validator, holds the expected facts and leaks nothing.",
+      },
+    ],
+    result: [
+      "Built, with over 300 automated tests of its own. It stays off until the provider and data-protection checks are done, and each firm then has to opt in.",
+      "I haven't published evaluation scores yet, so this shows how the system is controlled, not how accurate it is.",
+    ],
+    stack: ["PHP 8.4", "Laravel", "JSON Schema", "Ollama", "Claude", "OpenAI", "Pest"],
+    essays: [],
+  },
+  {
     slug: "tangerine365",
     title: "Tangerine365",
     summary:

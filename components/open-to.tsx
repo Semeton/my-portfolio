@@ -7,8 +7,9 @@ export default function OpenTo() {
   return (
     <Section id="open-to" title="What I'm looking for">
       <p className="leading-relaxed">
-        Lead roles: solutions architecture, or AI research on agent governance,
-        meaning guardrails and repository memory for coding agents.
+        Lead roles in AI reliability: guardrails, evaluation and governance for
+        AI models and coding agents. Also solutions architecture where that is
+        part of the job.
       </p>
       <p className="mt-4 text-sm">
         <a href="mailto:balogunsemeton@gmail.com" className={linkClass}>
