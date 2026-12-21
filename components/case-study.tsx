@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { diagrams } from "@/components/diagrams";
-import { caseStudies, type CaseStudy as Study } from "@/lib/case-studies";
+import { orderedCaseStudies, type CaseStudy as Study } from "@/lib/case-studies";
 
 const labelClass =
   "mb-3 text-sm font-medium uppercase tracking-[0.1em] text-[hsl(var(--brand))]";
@@ -105,8 +105,8 @@ function Essays({ study }: { study: Study }) {
 }
 
 function NextStudy({ study }: { study: Study }) {
-  const index = caseStudies.findIndex((item) => item.slug === study.slug);
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const index = orderedCaseStudies.findIndex((item) => item.slug === study.slug);
+  const next = orderedCaseStudies[(index + 1) % orderedCaseStudies.length];
   return (
     <nav className="border-t pt-6 text-sm">
       <Link href={`/projects/${next.slug}`} className="group block">

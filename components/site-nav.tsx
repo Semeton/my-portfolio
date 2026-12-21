@@ -4,7 +4,7 @@ import ThemeToggle from "@/components/theme-toggle";
 const items = [
   { label: "Work", href: "/work" },
   { label: "Case studies", href: "/projects" },
-  { label: "Background", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Résumé", href: "/semeton-balogun-resume.pdf", external: true },
 ];
 
@@ -16,11 +16,12 @@ export default function SiteNav({ home = false }: { home?: boolean }) {
     <header className="mb-12">
       <nav
         aria-label="Main"
-        className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm"
+        className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:gap-x-5"
       >
         {!home && (
           <Link href="/" className={`${itemClass} font-medium`}>
-            Semeton Balogun
+            <span className="sm:hidden">Home</span>
+            <span className="hidden sm:inline">Semeton Balogun</span>
           </Link>
         )}
         {items.map((item) =>
