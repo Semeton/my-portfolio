@@ -2,8 +2,12 @@ import type { DiagramKey } from "@/components/diagrams";
 
 export type Essay = { label: string; link: string };
 
+export type CaseStudyGroup = "featured" | "ai-tools" | "platforms" | "field";
+
 export type CaseStudy = {
   slug: string;
+  /** Where it sits on the case studies page. */
+  group: CaseStudyGroup;
   title: string;
   summary: string;
   /** Two or three short facts shown under the summary, so the result comes first. */
@@ -60,6 +64,7 @@ export const essays = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "lawyering",
+    group: "platforms",
     title: "Lawyering",
     summary:
       "A workspace for law firms and individual practitioners: cases, engagements, documents, billing and client communication in one place.",
@@ -105,6 +110,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "lawyering-ai",
+    group: "featured",
     title: "Lawyering's AI layer",
     summary:
       "AI help for lawyers where every claim cites a record, and code, not the model, decides whether anyone sees it.",
@@ -117,6 +123,7 @@ export const caseStudies: CaseStudy[] = [
       "Case files are confidential. Showing one firm's records to another is the worst failure this layer could have.",
       "Models and providers change quickly, and some firms will want theirs self-hosted.",
     ],
+    diagram: "answer-check",
     decisions: [
       {
         title: "Check the output in code, not in the prompt",
@@ -151,7 +158,56 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
   {
+    slug: "fleet-gate",
+    group: "featured",
+    title: "Fleet review gate",
+    summary: "An automated review loop between engineers and an AI agent fleet that opens pull requests, at Seamless Technologies.",
+    highlights: ["Running for two engineers", "Read-only reviews", "Nothing merges without a human tap"],
+    role: "Designer and builder, end to end",
+    period: "2026 – present",
+    goal: "Let the company's AI dev agents keep shipping pull requests on production HR repositories without an engineer re-reading every PR or relaying every fix by hand.",
+    context: [
+      "A fleet of AI agents opens pull requests on the recruitment and HRMS repositories, and CI posts an automated review. Turning its blockers into a fix request, checking each new push and chasing fixes that were only partly done was manual work for whoever was watching.",
+      "The dev agent takes its instructions in Slack, not from Jira or PR comments, so the automation had to work through Slack in the agent's own format.",
+      "No admin rights and no public URL: it had to run from an engineer's own machine.",
+    ],
+    diagram: "fleet-gate",
+    decisions: [
+      {
+        title: "Nothing exposed to the internet",
+        body: "Slack talks to the machine over Socket Mode, an outgoing WebSocket, so there is no webhook to host or get approved. GitHub and Jira are polled every five minutes by launchd.",
+      },
+      {
+        title: "Two processes with separate jobs",
+        body: "A poller finds fleet PRs, reads the CI verdict, queues a local review, sends fix requests and posts a weekday brief. An always-on listener handles review cards, buttons and follow-up questions, answered by resuming the Claude session that wrote that review.",
+      },
+      {
+        title: "Reviews can read, never write",
+        body: "Each review is headless Claude with read-only tools, running on a git worktree of the PR head, given domain notes for the recruitment and HRMS modules, with a cost cap per review.",
+      },
+      {
+        title: "Bounded autonomy",
+        body: "Fix requests go to the dev agent as the engineer, signed so they can be told apart from typed messages. After three rounds it hands the PR back to a person. It never merges, force-pushes or changes a ticket without a tap.",
+      },
+      {
+        title: "Sends are idempotent",
+        body: "Before sending a fix, it searches Slack for an earlier one against the same head commit, so restarts and overlapping runs don't send twice. It can only see its owner's messages, so two engineers split the work by repository or by role.",
+      },
+      {
+        title: "A cloud fallback that never overlaps",
+        body: "A GitHub Actions copy keeps the gate running while the laptop is asleep. The local engine writes a heartbeat every five minutes, and the cloud job skips while that heartbeat is under fifteen minutes old.",
+      },
+    ],
+    result: [
+      "Gates the fleet's pull requests every weekday, with the agent loop running unattended between human decisions.",
+      "Running for two engineers, each with their own instance. A setup guide gets a teammate running in about two hours, with no admin rights.",
+    ],
+    stack: ["Node.js 22", "Slack Socket Mode", "Claude Code (headless)", "GitHub CLI", "launchd", "GitHub Actions", "Jira REST"],
+    essays: [essays.understanding],
+  },
+  {
     slug: "tangerine365",
+    group: "featured",
     title: "Tangerine365",
     summary:
       "One multi-tenant LMS for banks and enterprises, replacing a separate codebase per client.",
@@ -199,6 +255,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "terminoxx360",
+    group: "platforms",
     title: "Terminoxx360",
     summary:
       "ATM fleet monitoring and incident response, running at Access Bank and rebuilt for multi-country banking groups.",
@@ -243,6 +300,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "trustcenta",
+    group: "platforms",
     title: "TrustCenta",
     summary:
       "A multi-tenant security platform: vulnerability scanning, risk, compliance, staff training and phishing simulation in one product.",
@@ -287,6 +345,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "digit-hcm",
+    group: "field",
     title: "DIGIT HCM campaign support",
     summary:
       "Keeping malaria campaign data correct when field phones sync late, for eGov Foundation in Nigeria.",
@@ -331,54 +390,8 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
   {
-    slug: "fleet-gate",
-    title: "Fleet review gate",
-    summary: "An automated review loop between engineers and an AI agent fleet that opens pull requests, at Seamless Technologies.",
-    highlights: ["Running for two engineers", "Read-only reviews", "Nothing merges without a human tap"],
-    role: "Designer and builder, end to end",
-    period: "2026 – present",
-    goal: "Let the company's AI dev agents keep shipping pull requests on production HR repositories without an engineer re-reading every PR or relaying every fix by hand.",
-    context: [
-      "A fleet of AI agents opens pull requests on the recruitment and HRMS repositories, and CI posts an automated review. Turning its blockers into a fix request, checking each new push and chasing fixes that were only partly done was manual work for whoever was watching.",
-      "The dev agent takes its instructions in Slack, not from Jira or PR comments, so the automation had to work through Slack in the agent's own format.",
-      "No admin rights and no public URL: it had to run from an engineer's own machine.",
-    ],
-    diagram: "fleet-gate",
-    decisions: [
-      {
-        title: "Nothing exposed to the internet",
-        body: "Slack talks to the machine over Socket Mode, an outgoing WebSocket, so there is no webhook to host or get approved. GitHub and Jira are polled every five minutes by launchd.",
-      },
-      {
-        title: "Two processes with separate jobs",
-        body: "A poller finds fleet PRs, reads the CI verdict, queues a local review, sends fix requests and posts a weekday brief. An always-on listener handles review cards, buttons and follow-up questions, answered by resuming the Claude session that wrote that review.",
-      },
-      {
-        title: "Reviews can read, never write",
-        body: "Each review is headless Claude with read-only tools, running on a git worktree of the PR head, given domain notes for the recruitment and HRMS modules, with a cost cap per review.",
-      },
-      {
-        title: "Bounded autonomy",
-        body: "Fix requests go to the dev agent as the engineer, signed so they can be told apart from typed messages. After three rounds it hands the PR back to a person. It never merges, force-pushes or changes a ticket without a tap.",
-      },
-      {
-        title: "Sends are idempotent",
-        body: "Before sending a fix, it searches Slack for an earlier one against the same head commit, so restarts and overlapping runs don't send twice. It can only see its owner's messages, so two engineers split the work by repository or by role.",
-      },
-      {
-        title: "A cloud fallback that never overlaps",
-        body: "A GitHub Actions copy keeps the gate running while the laptop is asleep. The local engine writes a heartbeat every five minutes, and the cloud job skips while that heartbeat is under fifteen minutes old.",
-      },
-    ],
-    result: [
-      "Gates the fleet's pull requests every weekday, with the agent loop running unattended between human decisions.",
-      "Running for two engineers, each with their own instance. A setup guide gets a teammate running in about two hours, with no admin rights.",
-    ],
-    stack: ["Node.js 22", "Slack Socket Mode", "Claude Code (headless)", "GitHub CLI", "launchd", "GitHub Actions", "Jira REST"],
-    essays: [],
-  },
-  {
     slug: "agent-contract",
+    group: "ai-tools",
     title: "agent-contract",
     summary: "Deterministic guardrails for AI coding agents, published on npm.",
     highlights: ["Published on npm", "In daily use on Lawyering"],
@@ -413,6 +426,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "repo-memory",
+    group: "ai-tools",
     title: "repo-memory",
     summary: "Decision records for codebases that coding agents work in, published on npm.",
     highlights: ["Published on npm", "136 decision records on Lawyering"],
@@ -454,6 +468,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "change-evidence",
+    group: "ai-tools",
     title: "change-evidence",
     summary: "Evidence for pull requests written by agents, for Laravel and Next.js, published on npm.",
     highlights: ["Laravel and Next.js/Prisma policies", "Studied on repositories it wasn't tuned on"],
@@ -492,6 +507,20 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
 ];
+
+export const caseStudyGroups: { id: CaseStudyGroup; title: string }[] = [
+  { id: "featured", title: "Start here" },
+  { id: "ai-tools", title: "Open source tools for coding agents" },
+  { id: "platforms", title: "Products and platforms" },
+  { id: "field", title: "Health campaigns" },
+];
+
+export function studiesIn(group: CaseStudyGroup) {
+  return caseStudies.filter((study) => study.group === group);
+}
+
+/** Reading order: the same as the case studies page. */
+export const orderedCaseStudies = caseStudyGroups.flatMap(({ id }) => studiesIn(id));
 
 export function findCaseStudy(slug: string) {
   return caseStudies.find((study) => study.slug === slug);
