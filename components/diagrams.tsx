@@ -442,137 +442,57 @@ function ChangeEvidenceDiagram() {
   );
 }
 
-function Tangerine365Diagram() {
-  const id = "arrow-tangerine365";
+function AnswerCheckDiagram() {
+  const id = "arrow-answer-check";
   return (
     <Frame
       id={id}
-      height={414}
-      title="First Bank on-premise deployment of Tangerine365: external load balancer, two web servers, internal load balancer, two app servers, central SQL Server"
+      height={398}
+      title="How an AI answer is checked in Lawyering: one firm's records go to the model, a validator checks the claims, a failure is retried once and then refused, and a person confirms before anything changes"
     >
+      <Box x={110} y={8} width={180} height={46} title="One firm's records" note="ID numbers masked" />
+      <Arrow id={id} points={[[200, 54], [200, 84]]} />
+      <Box x={110} y={86} width={180} height={46} title="Model" note="hosted or self-hosted" />
+      <Arrow id={id} points={[[200, 132], [200, 164]]} />
+      <Label x={190} y={152} anchor="end">
+        claims with sources
+      </Label>
       <Box
-        x={110}
-        y={8}
-        width={180}
-        height={36}
-        title="External load balancer"
-      />
-      <Arrow
-        id={id}
-        points={[
-          [170, 44],
-          [110, 78],
-        ]}
-      />
-      <Arrow
-        id={id}
-        points={[
-          [230, 44],
-          [290, 78],
-        ]}
-      />
-      <Box
-        x={24}
-        y={80}
-        width={164}
-        height={46}
-        title="Web server"
-        note="reverse proxy"
-      />
-      <Box
-        x={212}
-        y={80}
-        width={164}
-        height={46}
-        title="Web server"
-        note="reverse proxy"
-      />
-      <Arrow
-        id={id}
-        points={[
-          [110, 126],
-          [170, 158],
-        ]}
-      />
-      <Arrow
-        id={id}
-        points={[
-          [290, 126],
-          [230, 158],
-        ]}
-      />
-      <Box
-        x={110}
-        y={160}
-        width={180}
-        height={36}
-        title="Internal load balancer"
-      />
-      <Arrow
-        id={id}
-        points={[
-          [170, 196],
-          [110, 230],
-        ]}
-      />
-      <Arrow
-        id={id}
-        points={[
-          [230, 196],
-          [290, 230],
-        ]}
-      />
-      <Box
-        x={24}
-        y={232}
-        width={164}
-        height={52}
-        title="App server"
-        note="Tangerine365 core + plugins"
+        x={60}
+        y={166}
+        width={280}
+        height={56}
+        title="Validator: plain code, no AI"
+        note="format · sources · dates · amounts · names"
         accent
       />
-      <Box
-        x={212}
-        y={232}
-        width={164}
-        height={52}
-        title="App server"
-        note="Tangerine365 core + plugins"
-        accent
-      />
-      <Arrow
-        id={id}
-        points={[
-          [110, 284],
-          [170, 318],
-        ]}
-      />
-      <Arrow
-        id={id}
-        points={[
-          [290, 284],
-          [230, 318],
-        ]}
-      />
-      <Box
-        x={110}
-        y={320}
-        width={180}
-        height={44}
-        title="SQL Server"
-        note="central database"
-      />
-      <Label x={200} y={390} anchor="middle">
-        Same codebase as every other client:
+      <Arrow id={id} points={[[340, 194], [374, 194], [374, 109], [292, 109]]} />
+      <Label x={366} y={152} anchor="end">
+        one retry
       </Label>
-      <Label x={200} y={405} anchor="middle">
-        a runtime dispatcher picks the SQL Server driver.
+      <Arrow id={id} points={[[114, 222], [114, 262]]} />
+      <Label x={124} y={247}>
+        passes
       </Label>
+      <Arrow id={id} points={[[298, 222], [298, 262]]} />
+      <Label x={288} y={247} anchor="end">
+        fails again
+      </Label>
+      <Box x={24} y={264} width={180} height={46} title="Shown to the lawyer" note="with its sources" />
+      <Box x={224} y={264} width={148} height={46} title="Refused" note="with a reason" />
+      <Arrow id={id} points={[[114, 310], [114, 342]]} />
+      <Box x={24} y={344} width={180} height={46} title="Person confirms" note="before anything changes" />
     </Frame>
   );
 }
 
 export const diagrams = {
+  "answer-check": {
+    label: "How an answer is checked",
+    caption:
+      "The model only suggests. Code decides what a lawyer sees, and a person decides what changes.",
+    Diagram: AnswerCheckDiagram,
+  },
   "fleet-gate": {
     label: "Architecture",
     caption:
@@ -584,12 +504,6 @@ export const diagrams = {
     caption:
       "The pull request can only start a run. Everything that judges it comes from the default branch, and its code is never executed.",
     Diagram: ChangeEvidenceDiagram,
-  },
-  tangerine365: {
-    label: "First Bank deployment",
-    caption:
-      "The three-tier on-premise build, sized and designed to the bank's infrastructure requirements.",
-    Diagram: Tangerine365Diagram,
   },
 } as const;
 

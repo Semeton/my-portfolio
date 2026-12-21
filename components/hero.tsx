@@ -5,6 +5,46 @@ import SiteNav from "@/components/site-nav";
 const linkClass =
   "text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground";
 
+const proof = [
+  {
+    figure: "35,000+",
+    text: "people on the learning platform I led the rebuild of, at four banks and Seven-Up",
+    href: "/projects/tangerine365",
+  },
+  {
+    figure: "4 of 4 → 0 of 3",
+    text: "AI agent runs that broke a rule the code didn't show, before and after I recorded it",
+    href: "/projects/repo-memory",
+  },
+  {
+    figure: "3 packages",
+    text: "open source on npm, for keeping coding agents within bounds",
+    href: "/projects#ai-tools",
+  },
+];
+
+function Proof() {
+  return (
+    <ul className="mt-10 grid border-y sm:grid-cols-3 sm:divide-x">
+      {proof.map((item) => (
+        <li
+          key={item.figure}
+          className="border-b last:border-b-0 sm:border-b-0 sm:px-4 sm:first:pl-0 sm:last:pr-0"
+        >
+          <Link href={item.href} className="group block py-4">
+            <span className="block text-xl font-semibold tracking-tight tabular-nums text-[hsl(var(--brand))]">
+              {item.figure}
+            </span>
+            <span className="mt-1 block text-sm leading-snug text-muted-foreground group-hover:text-foreground">
+              {item.text}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Hero() {
   return (
     <section id="about">
@@ -15,8 +55,9 @@ export default function Hero() {
             Semeton Balogun
           </h1>
           <p className="mt-3 text-lg">
-            Backend and systems engineer. I design multi-tenant platforms and
-            the infrastructure they run on.
+            Backend engineer specialising in AI reliability. I build the
+            guardrails, checks and review gates that let teams use AI models and
+            coding agents without losing control.
           </p>
         </div>
         <Image
@@ -30,11 +71,8 @@ export default function Hero() {
       </div>
 
       <p className="mt-6 leading-relaxed text-muted-foreground">
-        Six years building backend systems in production. At Zercom I led the
-        move from a codebase per client to one multi-tenant LMS used by over
-        35,000 people at First Bank, Wema Bank, FCMB, PremiumTrust Bank and
-        Seven-Up Bottling Company, and designed
-        First Bank&apos;s on-premise deployment. Now I work on HR software at{" "}
+        Six years building backend systems in production. Now I work on HR
+        software at{" "}
         <a
           href="https://seamlesstech.com/"
           target="_blank"
@@ -56,7 +94,7 @@ export default function Hero() {
       </p>
 
       <p className="mt-4 leading-relaxed">
-        Open to lead roles in solutions architecture or agent governance.
+        Open to lead roles in AI reliability, evaluation and agent governance.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
@@ -81,6 +119,8 @@ export default function Hero() {
           Case studies →
         </Link>
       </div>
+
+      <Proof />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 # semeton.xyz
 
-Personal site of Semeton Balogun, a backend and systems engineer moving into solutions architecture.
+Personal site of Semeton Balogun, a backend engineer specialising in AI reliability.
 
 Live site: [https://semeton.xyz](https://semeton.xyz)
 
@@ -16,7 +16,7 @@ Live site: [https://semeton.xyz](https://semeton.xyz)
 
 | Route | Source | Content |
 |---|---|---|
-| `/` | [app/page.tsx](app/page.tsx) | Intro, the four problem areas, a short work timeline, latest writing, elsewhere |
+| `/` | [app/page.tsx](app/page.tsx) | Intro and key figures, the four areas, a short work timeline, latest writing, contact |
 | `/work` | [app/work/page.tsx](app/work/page.tsx) | Full work history |
 | `/projects/<slug>` | [app/projects/[slug]/page.tsx](app/projects/[slug]/page.tsx) | Case studies, written as Business goal / Context / Decisions / Result |
 | `/about` | [app/about/page.tsx](app/about/page.tsx) | Background: nursing, design, the move into software |

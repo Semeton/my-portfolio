@@ -2,8 +2,12 @@ import type { DiagramKey } from "@/components/diagrams";
 
 export type Essay = { label: string; link: string };
 
+export type CaseStudyGroup = "featured" | "ai-tools" | "platforms" | "field";
+
 export type CaseStudy = {
   slug: string;
+  /** Where it sits on the case studies page. */
+  group: CaseStudyGroup;
   title: string;
   summary: string;
   /** Two or three short facts shown under the summary, so the result comes first. */
@@ -60,10 +64,11 @@ export const essays = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "lawyering",
+    group: "platforms",
     title: "Lawyering",
     summary:
       "A workspace for law firms and individual practitioners: cases, engagements, documents, billing and client communication in one place.",
-    highlights: ["In production since June 2026", "22 modules", "2,000+ automated tests"],
+    highlights: ["In production since June 2026", "25 modules", "3,000+ automated tests"],
     role: "Solo engineer, building with AI agents",
     period: "2026 – present",
     goal: "Turn the paperwork of legal practice into a digital workspace. The founder, a lawyer, wanted a Slack for law firms, where firms manage their cases, engagements, documents and clients in one secure place.",
@@ -91,12 +96,12 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Billing that matches how firms get paid",
-        body: "PayTrack has no payment gateway. A recurring record holds every period: a renewal adds the next period's invoices to the same record, so history and totals stay in one place. Invoices are in naira or US dollars, and reports never add the two together.",
+        body: "Clients can pay online on Paystack, Flutterwave or Stripe's own page, straight into the firm's account, so card details never reach Lawyering. A recurring record holds every period: a renewal adds the next period's invoices to the same record, so history and totals stay in one place. Invoices are in naira or US dollars, and reports never add the two together.",
       },
     ],
     result: [
       "In production since June 2026, with Cases and Engagements, Drive, PayTrack billing, StaffTrack, e-signatures, and Google Calendar and Google Drive integration.",
-      "The latest release, in October 2026, added automatic retainer renewals and billing in naira or US dollars.",
+      "Later releases added automatic retainer renewals, billing in naira or US dollars, and online payment.",
       "Built by one engineer working with agents since May 2026, under the guardrails described in the agent-contract, repo-memory and change-evidence case studies.",
     ],
     stack: ["PHP 8.4", "Laravel", "Inertia", "React", "TypeScript", "Tailwind", "Pest"],
@@ -104,7 +109,105 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
   {
+    slug: "lawyering-ai",
+    group: "featured",
+    title: "Lawyering's AI layer",
+    summary:
+      "AI help for lawyers where every claim cites a record, and code, not the model, decides whether anyone sees it.",
+    highlights: ["Built and tested, not yet switched on for firms", "300+ automated tests", "Works across hosted and self-hosted models"],
+    role: "Solo engineer, building with AI agents",
+    period: "2026 – present",
+    goal: "Help lawyers understand a case quickly, answer questions about it and prepare first drafts, without a wrong fact reaching a client or one firm's case reaching another.",
+    context: [
+      "A wrong answer with a citation is worse than no answer: a lawyer may act on it.",
+      "Case files are confidential. Showing one firm's records to another is the worst failure this layer could have.",
+      "Models and providers change quickly, and some firms will want theirs self-hosted.",
+    ],
+    diagram: "answer-check",
+    decisions: [
+      {
+        title: "Check the output in code, not in the prompt",
+        body: "Before anyone sees an answer, a validator with no model in it checks that it matches a fixed schema, that every claim cites a record the model was given, and that each date, amount, case number and recognisable party name appears in the records cited. A failed answer gets one retry with the failures fed back, then a refusal.",
+      },
+      {
+        title: "Name the firm in every query",
+        body: "Model runs happen in background jobs, where no one is signed in to scope a query by default. So the code that gathers context filters on the firm explicitly and checks each record again. A record from another firm stops the run.",
+      },
+      {
+        title: "Refuse before spending",
+        body: "If there are too few records to answer from, or the firm has used its monthly allowance, the run stops before the model is called.",
+      },
+      {
+        title: "The model prepares, a person confirms",
+        body: "Assist can draft a task, a court date or a bill, but nothing changes until someone confirms it. Confirming runs the same action, with the same permission checks, as doing it by hand.",
+      },
+      {
+        title: "Providers are replaceable, policy is not",
+        body: "Hosted and self-hosted models sit behind one interface. A router drops any provider that doesn't meet the confidentiality policy, and if none does, the run fails rather than falling back to an unsafe one. Phone, ID and account numbers are masked before any call.",
+      },
+      {
+        title: "Test for leaks on purpose",
+        body: "An evaluation command asks a real model fixed questions about seeded cases, including a second firm with a look-alike case. It passes only if every answer clears the validator, holds the expected facts and leaks nothing.",
+      },
+    ],
+    result: [
+      "Built, with over 300 automated tests of its own. It stays off until the provider and data-protection checks are done, and each firm then has to opt in.",
+      "I haven't published evaluation scores yet, so this shows how the system is controlled, not how accurate it is.",
+    ],
+    stack: ["PHP 8.4", "Laravel", "JSON Schema", "Ollama", "Claude", "OpenAI", "Pest"],
+    essays: [],
+  },
+  {
+    slug: "fleet-gate",
+    group: "featured",
+    title: "Fleet review gate",
+    summary: "An automated review loop between engineers and an AI agent fleet that opens pull requests, at Seamless Technologies.",
+    highlights: ["Running for two engineers", "Read-only reviews", "Nothing merges without a human tap"],
+    role: "Designer and builder, end to end",
+    period: "2026 – present",
+    goal: "Let the company's AI dev agents keep shipping pull requests on production HR repositories without an engineer re-reading every PR or relaying every fix by hand.",
+    context: [
+      "A fleet of AI agents opens pull requests on the recruitment and HRMS repositories, and CI posts an automated review. Turning its blockers into a fix request, checking each new push and chasing fixes that were only partly done was manual work for whoever was watching.",
+      "The dev agent takes its instructions in Slack, not from Jira or PR comments, so the automation had to work through Slack in the agent's own format.",
+      "No admin rights and no public URL: it had to run from an engineer's own machine.",
+    ],
+    diagram: "fleet-gate",
+    decisions: [
+      {
+        title: "Nothing exposed to the internet",
+        body: "Slack talks to the machine over Socket Mode, an outgoing WebSocket, so there is no webhook to host or get approved. GitHub and Jira are polled every five minutes by launchd.",
+      },
+      {
+        title: "Two processes with separate jobs",
+        body: "A poller finds fleet PRs, reads the CI verdict, queues a local review, sends fix requests and posts a weekday brief. An always-on listener handles review cards, buttons and follow-up questions, answered by resuming the Claude session that wrote that review.",
+      },
+      {
+        title: "Reviews can read, never write",
+        body: "Each review is headless Claude with read-only tools, running on a git worktree of the PR head, given domain notes for the recruitment and HRMS modules, with a cost cap per review.",
+      },
+      {
+        title: "Bounded autonomy",
+        body: "Fix requests go to the dev agent as the engineer, signed so they can be told apart from typed messages. After three rounds it hands the PR back to a person. It never merges, force-pushes or changes a ticket without a tap.",
+      },
+      {
+        title: "Sends are idempotent",
+        body: "Before sending a fix, it searches Slack for an earlier one against the same head commit, so restarts and overlapping runs don't send twice. It can only see its owner's messages, so two engineers split the work by repository or by role.",
+      },
+      {
+        title: "A cloud fallback that never overlaps",
+        body: "A GitHub Actions copy keeps the gate running while the laptop is asleep. The local engine writes a heartbeat every five minutes, and the cloud job skips while that heartbeat is under fifteen minutes old.",
+      },
+    ],
+    result: [
+      "Gates the fleet's pull requests every weekday, with the agent loop running unattended between human decisions.",
+      "Running for two engineers, each with their own instance. A setup guide gets a teammate running in about two hours, with no admin rights.",
+    ],
+    stack: ["Node.js 22", "Slack Socket Mode", "Claude Code (headless)", "GitHub CLI", "launchd", "GitHub Actions", "Jira REST"],
+    essays: [essays.understanding],
+  },
+  {
     slug: "tangerine365",
+    group: "featured",
     title: "Tangerine365",
     summary:
       "One multi-tenant LMS for banks and enterprises, replacing a separate codebase per client.",
@@ -118,7 +221,6 @@ export const caseStudies: CaseStudy[] = [
       "Days before one bank's go-live, its infrastructure team required SQL Server. The previous vendor had abandoned a separate SQL Server fork because it couldn't keep two repositories in sync.",
       "The codebase was vanilla PHP with no framework, and the deadline ruled out adopting one. Every piece of infrastructure a framework would provide, from queues and scheduling to the database dispatcher and theming, we had to build ourselves. That is what made it hard to architect at scale.",
     ],
-    diagram: "tangerine365",
     decisions: [
       {
         title: "Shrink to a core, then rebuild upward",
@@ -138,7 +240,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Size and design each deployment",
-        body: "I wrote the infrastructure sizing and deployment architecture for each client. First Bank's on-premise build runs external load balancer → two proxying web servers → internal load balancer → two app servers → central SQL Server.",
+        body: "I wrote the infrastructure sizing and deployment architecture for each client. The hardest was First Bank's three-tier, on-premise build, designed to the bank's own infrastructure requirements.",
       },
     ],
     result: [
@@ -153,6 +255,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "terminoxx360",
+    group: "platforms",
     title: "Terminoxx360",
     summary:
       "ATM fleet monitoring and incident response, running at Access Bank and rebuilt for multi-country banking groups.",
@@ -197,6 +300,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "trustcenta",
+    group: "platforms",
     title: "TrustCenta",
     summary:
       "A multi-tenant security platform: vulnerability scanning, risk, compliance, staff training and phishing simulation in one product.",
@@ -241,6 +345,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "digit-hcm",
+    group: "field",
     title: "DIGIT HCM campaign support",
     summary:
       "Keeping malaria campaign data correct when field phones sync late, for eGov Foundation in Nigeria.",
@@ -257,7 +362,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Judge a record by when it happened, not when it arrived",
-        body: "The server dated each activity by when it synced, not when the phone created it. A worker who synced a day late had yesterday's visits counted against today's cap, hit the limit and was locked out, and because days worked are inferred from those dates, payment was skewed too. The fix requirement: take the activity date from the device's creation time and keep sync time for audit.",
+        body: "The server dated each activity by when it synced, not when the phone created it. A worker who synced a day late had yesterday's visits counted against today's cap, hit the limit and was locked out, and days worked are inferred from those same dates. The fix requirement: take the activity date from the device's creation time and keep sync time for audit.",
       },
       {
         title: "Unblock the field first, change the model second",
@@ -268,8 +373,8 @@ export const caseStudies: CaseStudy[] = [
         body: "For the next cycle the programme asked that each worker see only the beneficiaries they registered. Ownership is keyed to the record's immutable creator, not the team code, which isn't stored on records and changes when teams are reshuffled. Likely duplicates found by fuzzy search warn rather than block: an accepted trade-off that catches a worker re-registering their own beneficiary, but not one registered by another team.",
       },
       {
-        title: "Test each build before partners do",
-        body: "Partners kept finding issues that internal QA had passed, so each campaign build now goes through a Nigeria release test script after eGov QA and before it reaches a partner.",
+        title: "A second check before partners",
+        body: "I wrote a Nigeria release test script, based on how campaigns run in the field, for builds to go through after QA and before they reach a partner.",
       },
       {
         title: "A gate before every go-live",
@@ -285,54 +390,8 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
   {
-    slug: "fleet-gate",
-    title: "Fleet review gate",
-    summary: "An automated review loop between engineers and an AI agent fleet that opens pull requests, at Seamless Technologies.",
-    highlights: ["Running for two engineers", "Read-only reviews", "Nothing merges without a human tap"],
-    role: "Designer and builder, end to end",
-    period: "2026 – present",
-    goal: "Let the company's AI dev agents keep shipping pull requests on production HR repositories without an engineer re-reading every PR or relaying every fix by hand.",
-    context: [
-      "A fleet of AI agents opens pull requests on the recruitment and HRMS repositories, and CI posts an automated review. Turning its blockers into a fix request, checking each new push and chasing fixes that were only partly done was manual work for whoever was watching.",
-      "The dev agent takes its instructions in Slack, not from Jira or PR comments, so the automation had to work through Slack in the agent's own format.",
-      "No admin rights and no public URL: it had to run from an engineer's own machine.",
-    ],
-    diagram: "fleet-gate",
-    decisions: [
-      {
-        title: "Nothing exposed to the internet",
-        body: "Slack talks to the machine over Socket Mode, an outgoing WebSocket, so there is no webhook to host or get approved. GitHub and Jira are polled every five minutes by launchd.",
-      },
-      {
-        title: "Two processes with separate jobs",
-        body: "A poller finds fleet PRs, reads the CI verdict, queues a local review, sends fix requests and posts a weekday brief. An always-on listener handles review cards, buttons and follow-up questions, answered by resuming the Claude session that wrote that review.",
-      },
-      {
-        title: "Reviews can read, never write",
-        body: "Each review is headless Claude with read-only tools, running on a git worktree of the PR head, given domain notes for the recruitment and HRMS modules, with a cost cap per review.",
-      },
-      {
-        title: "Bounded autonomy",
-        body: "Fix requests go to the dev agent as the engineer, signed so they can be told apart from typed messages. After three rounds it hands the PR back to a person. It never merges, force-pushes or changes a ticket without a tap.",
-      },
-      {
-        title: "Sends are idempotent",
-        body: "Before sending a fix, it searches Slack for an earlier one against the same head commit, so restarts and overlapping runs don't send twice. It can only see its owner's messages, so two engineers split the work by repository or by role.",
-      },
-      {
-        title: "A cloud fallback that never overlaps",
-        body: "A GitHub Actions copy keeps the gate running while the laptop is asleep. The local engine writes a heartbeat every five minutes, and the cloud job skips while that heartbeat is under fifteen minutes old.",
-      },
-    ],
-    result: [
-      "Gates the fleet's pull requests every weekday, with the agent loop running unattended between human decisions.",
-      "Running for two engineers, each with their own instance. A setup guide gets a teammate running in about two hours, with no admin rights.",
-    ],
-    stack: ["Node.js 22", "Slack Socket Mode", "Claude Code (headless)", "GitHub CLI", "launchd", "GitHub Actions", "Jira REST"],
-    essays: [],
-  },
-  {
     slug: "agent-contract",
+    group: "ai-tools",
     title: "agent-contract",
     summary: "Deterministic guardrails for AI coding agents, published on npm.",
     highlights: ["Published on npm", "In daily use on Lawyering"],
@@ -346,7 +405,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Move determinism out of the model",
-        body: "The repository declares roles, each with a path scope. In a Claude Code session, hooks check every file write against the active role before it happens and block writes outside its scope, or to the contract itself.",
+        body: "The repository declares roles, each with a path scope. In a Claude Code session, hooks check every file edit against the active role before it happens and block edits outside its scope, or to the contract itself. Shell commands can still get past the hooks, so they are a speed bump and the merge check is the gate.",
       },
       {
         title: "Memory lives in the repo",
@@ -367,6 +426,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "repo-memory",
+    group: "ai-tools",
     title: "repo-memory",
     summary: "Decision records for codebases that coding agents work in, published on npm.",
     highlights: ["Published on npm", "136 decision records on Lawyering"],
@@ -408,6 +468,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "change-evidence",
+    group: "ai-tools",
     title: "change-evidence",
     summary: "Evidence for pull requests written by agents, for Laravel and Next.js, published on npm.",
     highlights: ["Laravel and Next.js/Prisma policies", "Studied on repositories it wasn't tuned on"],
@@ -446,6 +507,20 @@ export const caseStudies: CaseStudy[] = [
     essays: [],
   },
 ];
+
+export const caseStudyGroups: { id: CaseStudyGroup; title: string }[] = [
+  { id: "featured", title: "Start here" },
+  { id: "ai-tools", title: "Open source tools for coding agents" },
+  { id: "platforms", title: "Products and platforms" },
+  { id: "field", title: "Health campaigns" },
+];
+
+export function studiesIn(group: CaseStudyGroup) {
+  return caseStudies.filter((study) => study.group === group);
+}
+
+/** Reading order: the same as the case studies page. */
+export const orderedCaseStudies = caseStudyGroups.flatMap(({ id }) => studiesIn(id));
 
 export function findCaseStudy(slug: string) {
   return caseStudies.find((study) => study.slug === slug);
