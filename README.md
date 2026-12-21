@@ -49,10 +49,11 @@ Stop `npm run dev` before running `npm run build`: both write to `.next/`, and r
 
 ## Deployment
 
-The site is a static export deployed to GitHub Pages.
+The site is a static export hosted on Hostinger, which serves the `gh-pages` branch.
 
-- `npm run deploy` builds the site and pushes `out/` to the `gh-pages` branch.
-- A Pages workflow is also defined in [.github/workflows/setup-node/publish.yml](.github/workflows/setup-node/publish.yml). GitHub only runs workflow files placed directly in `.github/workflows/`, so it does not run from its current location.
+- `npm run deploy` builds the site and pushes `out/` to `gh-pages`.
+- [public/.htaccess](public/.htaccess) maps `/work` to `work.html`, so reloading a page doesn't give a 404. Edit it here, not on the server, because each deploy replaces the server's files. The deploy script needs `--dotfiles`, or `gh-pages` leaves this file out.
+- [.github/workflows/setup-node/publish.yml](.github/workflows/setup-node/publish.yml) is not used. GitHub only runs workflow files placed directly in `.github/workflows/`.
 
 ## Résumé
 
