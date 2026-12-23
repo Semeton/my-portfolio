@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PageTitle, Row } from "@/components/row";
 
 const linkClass =
-  "underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground";
+  "text-[hsl(var(--brand))] underline-offset-4 hover:underline";
 
 function External({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -14,10 +15,9 @@ function External({ href, children }: { href: string; children: React.ReactNode 
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4">
-      <h2 className="border-b pb-3 text-xl font-semibold tracking-tight">{title}</h2>
-      {children}
-    </section>
+    <Row label={<h2 className="font-semibold">{title}</h2>}>
+      <div className="space-y-4">{children}</div>
+    </Row>
   );
 }
 
@@ -188,13 +188,15 @@ function Outside() {
 
 export default function Background() {
   return (
-    <div className="space-y-12 leading-relaxed">
-      <p className="text-lg text-muted-foreground">
-        I&apos;ve rarely done one thing at a time. I studied nursing while
-        working as a designer, started engineering as a final-year student, and
-        wrote software through my nursing internship. Each of those shaped how I
-        build systems now.
-      </p>
+    <div className="leading-relaxed">
+      <PageTitle title="Background">
+        <p>
+          I&apos;ve rarely done one thing at a time. I studied nursing while
+          working as a designer, started engineering as a final-year student, and
+          wrote software through my nursing internship. Each of those shaped how
+          I build systems now.
+        </p>
+      </PageTitle>
       <Nursing />
       <Design />
       <Software />

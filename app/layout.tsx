@@ -6,9 +6,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const title = "Semeton Balogun | Backend engineer, AI reliability";
+const title = "Semeton Balogun | Backend Engineer, Applied AI";
 const description =
-  "Backend engineer specialising in AI reliability: guardrails, checks and review gates for AI models and coding agents. Also multi-tenant platforms and data systems for national health campaigns.";
+  "Backend engineer working in applied AI: guardrails, reliability and governance for AI models and coding agents. Also multi-tenant platforms and data systems for national health campaigns.";
 
 export const metadata: Metadata = {
   title,
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "Data migration",
     "Production Debugging",
     "AI coding agents",
+    "Applied AI",
     "AI reliability",
     "LLM guardrails",
   ],
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Semeton Balogun, backend engineer specialising in AI reliability",
+        alt: "Semeton Balogun, Backend Engineer, Applied AI",
       },
     ],
   },
@@ -101,7 +102,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Semeton Balogun",
               url: "https://semeton.xyz",
-              jobTitle: "Backend Engineer, AI Reliability",
+              jobTitle: "Backend Engineer, Applied AI",
               worksFor: [
                 { "@type": "Organization", name: "Seamless Technologies" },
                 { "@type": "Organization", name: "eGov Foundation" },

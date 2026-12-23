@@ -1,50 +1,25 @@
 import Link from "next/link";
+import Tabs from "@/components/tabs";
 import ThemeToggle from "@/components/theme-toggle";
 
-const items = [
-  { label: "Work", href: "/work" },
-  { label: "Case studies", href: "/projects" },
-  { label: "About", href: "/about" },
-  { label: "Résumé", href: "/semeton-balogun-resume.pdf", external: true },
-];
-
-const itemClass = "py-2 text-muted-foreground hover:text-foreground";
-
-/** Site-wide navigation. On subpages it starts with a link home. */
-export default function SiteNav({ home = false }: { home?: boolean }) {
+/** Name, what I do, and the links. The same on every page. */
+export default function SiteNav() {
   return (
-    <header className="mb-12">
-      <nav
-        aria-label="Main"
-        className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:gap-x-5"
-      >
-        {!home && (
-          <Link href="/" className={`${itemClass} font-medium`}>
-            <span className="sm:hidden">Home</span>
-            <span className="hidden sm:inline">Semeton Balogun</span>
-          </Link>
-        )}
-        {items.map((item) =>
-          item.external ? (
-            <a
-              key={item.href}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={itemClass}
-            >
-              {item.label}
-            </a>
-          ) : (
-            <Link key={item.href} href={item.href} className={itemClass}>
-              {item.label}
-            </Link>
-          ),
-        )}
-        <span className="ml-auto">
+    <header className="mb-10 sm:mb-12">
+      <div className="mb-6 flex items-start justify-between gap-6">
+        <div>
+          <p className="text-4xl font-black tracking-tight sm:text-5xl">
+            <Link href="/">Semeton Balogun</Link>
+          </p>
+          <p className="mt-4 text-lg sm:mt-6 sm:text-xl">
+            Backend Engineer, Applied AI
+          </p>
+        </div>
+        <span className="mt-3">
           <ThemeToggle />
         </span>
-      </nav>
+      </div>
+      <Tabs />
     </header>
   );
 }

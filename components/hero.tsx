@@ -48,7 +48,7 @@ function Proof() {
 export default function Hero() {
   return (
     <section id="about">
-      <SiteNav home />
+      <SiteNav />
       <div className="flex items-center justify-between gap-6">
         <div>
           <h1 className="text-4xl font-semibold tracking-tight">

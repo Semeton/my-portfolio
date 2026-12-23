@@ -21,8 +21,8 @@ export default function NotFound() {
         <Link href="/" className={linkClass}>
           Home →
         </Link>
-        <Link href="/#areas" className={linkClass}>
-          What I work on →
+        <Link href="/projects" className={linkClass}>
+          Case studies →
         </Link>
         <Link href="/work" className={linkClass}>
           Work history →

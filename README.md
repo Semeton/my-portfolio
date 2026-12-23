@@ -1,6 +1,6 @@
 # semeton.xyz
 
-Personal site of Semeton Balogun, a backend engineer specialising in AI reliability.
+Personal site of Semeton Balogun, a backend engineer working in applied AI.
 
 Live site: [https://semeton.xyz](https://semeton.xyz)
 
@@ -16,23 +16,24 @@ Live site: [https://semeton.xyz](https://semeton.xyz)
 
 | Route | Source | Content |
 |---|---|---|
-| `/` | [app/page.tsx](app/page.tsx) | Intro and key figures, the four areas, a short work timeline, latest writing, contact |
+| `/` | [app/page.tsx](app/page.tsx) | First-person account of the work and how to get in touch, with recent essays on the left |
 | `/work` | [app/work/page.tsx](app/work/page.tsx) | Full work history |
 | `/projects/<slug>` | [app/projects/[slug]/page.tsx](app/projects/[slug]/page.tsx) | Case studies, written as Business goal / Context / Decisions / Result |
-| `/about` | [app/about/page.tsx](app/about/page.tsx) | Background: nursing, design, the move into software |
+| `/writing` | [app/writing/page.tsx](app/writing/page.tsx) | Essays, by date |
+| `/about` | [app/about/page.tsx](app/about/page.tsx) | The "Background" tab: nursing, design, the move into software |
 
 ## Where the content lives
 
 | To change | Edit |
 |---|---|
-| Intro and header links | [components/hero.tsx](components/hero.tsx) |
-| The four problem areas on the home page | [components/areas.tsx](components/areas.tsx) |
-| Work history (home timeline and `/work`) | [components/experience.tsx](components/experience.tsx) |
+| Home page text | [components/letter.tsx](components/letter.tsx) |
+| Name, title line and tabs | [components/site-nav.tsx](components/site-nav.tsx), [components/tabs.tsx](components/tabs.tsx) |
+| The two-column frame | [components/subpage.tsx](components/subpage.tsx), [components/row.tsx](components/row.tsx) |
+| Work history | [components/experience.tsx](components/experience.tsx) |
 | Case studies and shared essay links | [lib/case-studies.ts](lib/case-studies.ts) |
-| Writing and Elsewhere lists | [components/writing.tsx](components/writing.tsx) |
+| Writing list (Writing page and home page) | [components/writing.tsx](components/writing.tsx) |
 | Background page | [components/background.tsx](components/background.tsx) |
 | Page title, description, structured data | [app/layout.tsx](app/layout.tsx) |
-| "What I'm looking for" call to action | [components/open-to.tsx](components/open-to.tsx) |
 | Sitemap | [app/sitemap.ts](app/sitemap.ts) (case-study URLs are generated from `lib/case-studies.ts`) |
 
 Adding an entry to `caseStudies` in `lib/case-studies.ts` creates a new `/projects/<slug>` page and sitemap entry at build time.

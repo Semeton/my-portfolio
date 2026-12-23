@@ -14,11 +14,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <Subpage>
-      <h1 className="text-4xl font-semibold tracking-tight">Work history</h1>
-      <p className="mt-2 text-muted-foreground">
-        Roles, what I was responsible for, and the stack.
-      </p>
-      <Experience title="Roles" />
+      <Experience />
     </Subpage>
   );
 }
