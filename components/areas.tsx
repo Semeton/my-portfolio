@@ -35,7 +35,7 @@ const areas: Area[] = [
     kicker: "Banks & enterprise SaaS",
     title: "Multi-tenant platforms",
     outcome:
-      "At Zercom, one codebase replaced a separate copy for each of First Bank, Wema Bank, FCMB, PremiumTrust Bank and Seven-Up. Lawyering, built solo with agents, has been in production since June 2026.",
+      "At Zercom, one codebase replaced a separate copy for each of First Bank, Wema Bank, FCMB, PremiumTrust Bank and Seven-Up Bottling Company. Lawyering, built solo with agents, has been in production since June 2026.",
     links: [
       { label: "Tangerine365", href: "/projects/tangerine365" },
       { label: "Lawyering", href: "/projects/lawyering" },

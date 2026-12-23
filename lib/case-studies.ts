@@ -245,7 +245,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     result: [
       "By the time I left in November 2024, one codebase was deployed at First Bank, Wema Bank, FCMB, PremiumTrust Bank and Seven-Up Bottling Company, plus a self-serve cloud product.",
-      "Over 35,000 production users: more than 20,000 at First Bank, more than 12,000 at Wema Bank, and about 2,000 or more each at PremiumTrust Bank, FCMB and Seven-Up. Most migrated from the legacy LMS.",
+      "Over 35,000 production users: more than 20,000 at First Bank, more than 12,000 at Wema Bank, and about 2,000 or more each at PremiumTrust Bank, FCMB and Seven-Up Bottling Company. Most migrated from the legacy LMS.",
       "Production then taught the rest: queue-backed reports, an in-app scheduler, chunked proctoring recordings and mandatory authenticator-app 2FA for admins.",
       "Before I left, we had planned the migration to Laravel, the framework investment the deadline had ruled out at the start.",
     ],
