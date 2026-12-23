@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Section from "@/components/section";
+import { PageTitle, Row } from "@/components/row";
 
 export const experiences = [
   {
@@ -89,60 +89,63 @@ export const experiences = [
   },
 ];
 
-export default function Experience({ title = "Work" }: { title?: string }) {
+type Job = (typeof experiences)[number];
+
+function Employer({ job }: { job: Job }) {
   return (
-    <Section id="work" title={title}>
-      <div className="space-y-10">
-        {experiences.map((exp) => (
-          <div key={exp.company}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <p>
-                {exp.url ? (
-                  <a
-                    href={exp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground"
-                  >
-                    {exp.company}
-                  </a>
-                ) : (
-                  <span className="font-medium">{exp.company}</span>
-                )}
-                <span className="text-muted-foreground"> — {exp.role}</span>
-              </p>
-              <p className="text-sm text-muted-foreground tabular-nums">
-                {exp.period}
-              </p>
-            </div>
-            <p className="mt-2 leading-relaxed">{exp.description}</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-              {exp.details.map((detail) => (
-                <li key={detail} className="flex gap-3">
-                  <span className="flex-shrink-0">–</span>
-                  <span>{detail}</span>
-                </li>
+    <>
+      <h2 className="font-semibold">
+        {job.url ? (
+          <a
+            href={job.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[hsl(var(--brand))] underline-offset-4 hover:underline"
+          >
+            {job.company}
+          </a>
+        ) : (
+          job.company
+        )}
+      </h2>
+      <p className="mt-1 text-sm">{job.role}</p>
+      <p className="mt-1 text-sm text-muted-foreground tabular-nums">
+        {job.period}
+      </p>
+    </>
+  );
+}
+
+export default function Experience() {
+  return (
+    <>
+      <PageTitle title="Work" />
+      {experiences.map((job) => (
+        <Row key={job.company} label={<Employer job={job} />}>
+          <p className="leading-relaxed">{job.description}</p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-muted-foreground">
+            {job.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+          {job.stack && (
+            <p className="mt-4 text-sm text-muted-foreground">{job.stack}</p>
+          )}
+          {job.caseStudies && (
+            <p className="mt-3 flex flex-wrap gap-x-5">
+              {job.caseStudies.map((study) => (
+                <Link
+                  key={study.href}
+                  href={study.href}
+                  className="py-1 text-[hsl(var(--brand))] underline-offset-4 hover:underline"
+                >
+                  Case study: {study.label}
+                </Link>
               ))}
-            </ul>
-            {exp.stack && (
-              <p className="mt-3 text-xs text-muted-foreground">{exp.stack}</p>
-            )}
-            {exp.caseStudies && (
-              <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
-                {exp.caseStudies.map((study) => (
-                  <Link
-                    key={study.href}
-                    href={study.href}
-                    className="py-1 text-[hsl(var(--brand))] underline-offset-4 hover:underline"
-                  >
-                    Case study: {study.label} →
-                  </Link>
-                ))}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
-    </Section>
+            </p>
+          )}
+        </Row>
+      ))}
+    </>
   );
 }

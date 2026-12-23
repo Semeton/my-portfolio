@@ -21,7 +21,7 @@ function Bullets({ items }: { items: string[] }) {
 function Header({ study }: { study: Study }) {
   return (
     <header>
-      <h1 className="text-4xl font-semibold tracking-tight">{study.title}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">{study.title}</h1>
       <p className="mt-2 text-lg text-muted-foreground">{study.summary}</p>
       <p className="mt-3 font-medium">{study.highlights.join(" · ")}</p>
       <p className="mt-4 text-sm text-muted-foreground">

@@ -1,4 +1,5 @@
-import Section from "@/components/section";
+import Link from "next/link";
+import { PageTitle, Row } from "@/components/row";
 
 const articles = [
   {
@@ -51,56 +52,81 @@ const articles = [
   },
 ];
 
-
 const linkClass =
-  "underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground";
+  "text-[hsl(var(--brand))] underline-offset-4 hover:underline";
 
-const titleClass =
-  "font-medium underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground";
-
-export function Writing({ limit }: { limit?: number }) {
+/** Left column of the home page: the latest essays, newest first. */
+export function RecentWriting() {
   return (
-    <Section id="writing" title="Writing">
-      <p className="mb-6 text-muted-foreground">
-        Engineering writing on{" "}
-        <a
-          href="https://semeton.substack.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          Codeplified
-        </a>
-        .
-      </p>
-      <ul className="space-y-6">
-        {articles.slice(0, limit).map((article) => (
+    <aside aria-labelledby="recent-writing" className="text-sm md:pt-1.5">
+      <h2 id="recent-writing" className="font-semibold">
+        Recent writing
+      </h2>
+      <ul className="mt-4 space-y-4">
+        {articles.slice(0, 5).map((article) => (
           <li key={article.link}>
             <a
               href={article.link}
               target="_blank"
               rel="noopener noreferrer"
-              className={titleClass}
+              className={`${linkClass} leading-snug`}
             >
               {article.title}
             </a>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              <span className="tabular-nums">{article.date}</span> ·{" "}
-              {article.dek}
+            <p className="mt-0.5 text-muted-foreground tabular-nums">
+              {article.date}
             </p>
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-sm">
-        <a
-          href={limit ? "https://semeton.substack.com/archive" : "https://semeton.substack.com/subscribe"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block py-1.5 text-[hsl(var(--brand))] hover:underline underline-offset-4"
-        >
-          {limit ? "All writing on Substack →" : "Subscribe on Substack"}
-        </a>
+      <p className="mt-5">
+        <Link href="/writing" className={linkClass}>
+          All writing
+        </Link>
       </p>
-    </Section>
+    </aside>
+  );
+}
+
+export function Writing() {
+  return (
+    <>
+      <PageTitle title="Writing">
+        <p>
+          I write about engineering on{" "}
+          <a
+            href="https://semeton.substack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            Codeplified
+          </a>
+          , my Substack.
+        </p>
+      </PageTitle>
+      {articles.map((article) => (
+        <Row
+          key={article.link}
+          label={
+            <p className="text-sm text-muted-foreground tabular-nums">
+              {article.date}
+            </p>
+          }
+        >
+          <h2 className="font-medium">
+            <a
+              href={article.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              {article.title}
+            </a>
+          </h2>
+          <p className="mt-1 leading-relaxed">{article.dek}</p>
+        </Row>
+      ))}
+    </>
   );
 }
