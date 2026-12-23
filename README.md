@@ -20,7 +20,7 @@ Live site: [https://semeton.xyz](https://semeton.xyz)
 | `/work` | [app/work/page.tsx](app/work/page.tsx) | Full work history |
 | `/projects/<slug>` | [app/projects/[slug]/page.tsx](app/projects/[slug]/page.tsx) | Case studies, written as Business goal / Context / Decisions / Result |
 | `/writing` | [app/writing/page.tsx](app/writing/page.tsx) | Essays, by date |
-| `/about` | [app/about/page.tsx](app/about/page.tsx) | The "Background" tab: nursing, design, the move into software |
+| `/about` | [app/about/page.tsx](app/about/page.tsx) | Nursing, design, the move into software, and the health campaign work now |
 
 ## Where the content lives
 
@@ -32,7 +32,7 @@ Live site: [https://semeton.xyz](https://semeton.xyz)
 | Work history | [components/experience.tsx](components/experience.tsx) |
 | Case studies and shared essay links | [lib/case-studies.ts](lib/case-studies.ts) |
 | Writing list (Writing page and home page) | [components/writing.tsx](components/writing.tsx) |
-| Background page | [components/background.tsx](components/background.tsx) |
+| About page | [components/background.tsx](components/background.tsx) |
 | Page title, description, structured data | [app/layout.tsx](app/layout.tsx) |
 | Sitemap | [app/sitemap.ts](app/sitemap.ts) (case-study URLs are generated from `lib/case-studies.ts`) |
 

@@ -122,9 +122,7 @@ function Contact() {
 export default function Letter() {
   return (
     <div className="space-y-5 leading-[1.7]">
-      <h1 className="text-2xl text-muted-foreground">
-        About<span className="sr-only"> Semeton Balogun</span>
-      </h1>
+      <h1 className="sr-only">Semeton Balogun, Backend Engineer, Applied AI</h1>
       <Practice />
       <Interest />
       <Sharing />

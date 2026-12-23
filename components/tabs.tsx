@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { label: "About", href: "/" },
+  { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
   { label: "Case studies", href: "/projects" },
   { label: "Writing", href: "/writing" },
-  { label: "Background", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Résumé", href: "/semeton-balogun-resume.pdf", external: true },
 ];
 
