@@ -3,12 +3,12 @@ import Subpage from "@/components/subpage";
 import Background from "@/components/background";
 
 export const metadata: Metadata = {
-  title: "Background | Semeton Balogun",
+  title: "About | Semeton Balogun",
   description:
     "From registered nurse and brand designer to backend engineer working in applied AI.",
   alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: "Background | Semeton Balogun", description: "From registered nurse and brand designer to backend engineer working in applied AI." },
-  twitter: { title: "Background | Semeton Balogun", description: "From registered nurse and brand designer to backend engineer working in applied AI." },
+  openGraph: { url: "/about", title: "About | Semeton Balogun", description: "From registered nurse and brand designer to backend engineer working in applied AI." },
+  twitter: { title: "About | Semeton Balogun", description: "From registered nurse and brand designer to backend engineer working in applied AI." },
 };
 
 export default function AboutPage() {
