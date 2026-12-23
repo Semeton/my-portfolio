@@ -37,8 +37,9 @@ function Practice() {
         code for every client. It became{" "}
         <To href="/projects/tangerine365">Tangerine365</To>, one codebase used by
         over 35,000 people at First Bank, Wema Bank, FCMB, PremiumTrust Bank and
-        Seven-Up. I also designed First Bank&apos;s three-tier on-premise
-        deployment and spoke for engineering in the stakeholder meetings.
+        Seven-Up Bottling Company. I also designed First Bank&apos;s three-tier
+        on-premise deployment and spoke for engineering in the stakeholder
+        meetings.
       </p>
       <p>
         These days I work on recruitment and HR software at{" "}

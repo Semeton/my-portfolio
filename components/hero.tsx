@@ -8,7 +8,7 @@ const linkClass =
 const proof = [
   {
     figure: "35,000+",
-    text: "people on the learning platform I led the rebuild of, at four banks and Seven-Up",
+    text: "people on the learning platform I led the rebuild of, at four banks and Seven-Up Bottling Company",
     href: "/projects/tangerine365",
   },
   {
