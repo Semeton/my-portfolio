@@ -19,7 +19,7 @@ const areas: Area[] = [
     kicker: "AI reliability",
     title: "Guardrails for AI models and agents",
     outcome:
-      "I put checks around AI that don't depend on the AI. Coding agents work inside declared roles, recorded rules and a review gate. In Lawyering's AI layer, built but not yet live, code checks every answer before a lawyer can see it.",
+      "I put checks around AI that don't depend on the AI. Coding agents work inside declared roles, recorded rules and a review gate. In Lawyering's AI layer, code checks every answer before a lawyer can see it.",
     links: [
       { label: "Lawyering's AI layer", href: "/projects/lawyering-ai" },
       { label: "Fleet review gate", href: "/projects/fleet-gate" },

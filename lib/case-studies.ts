@@ -114,7 +114,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Lawyering's AI layer",
     summary:
       "AI help for lawyers where every claim cites a record, and code, not the model, decides whether anyone sees it.",
-    highlights: ["Built and tested, not yet switched on for firms", "300+ automated tests", "Works across hosted and self-hosted models"],
+    highlights: ["300+ automated tests", "Works across hosted and self-hosted models"],
     role: "Solo engineer, building with AI agents",
     period: "2026 – present",
     goal: "Help lawyers understand a case quickly, answer questions about it and prepare first drafts, without a wrong fact reaching a client or one firm's case reaching another.",
@@ -151,7 +151,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     result: [
-      "Built, with over 300 automated tests of its own. It stays off until the provider and data-protection checks are done, and each firm then has to opt in.",
+      "Built, with over 300 automated tests of its own.",
       "I haven't published evaluation scores yet, so this shows how the system is controlled, not how accurate it is.",
     ],
     stack: ["PHP 8.4", "Laravel", "JSON Schema", "Ollama", "Claude", "OpenAI", "Pest"],
