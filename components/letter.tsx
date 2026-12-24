@@ -70,7 +70,7 @@ function Interest() {
         <To href="/projects/lawyering">Lawyering</To>, a workspace for law firms
         that I built and run, the <To href="/projects/lawyering-ai">AI layer</To>{" "}
         checks every claim against the firm&apos;s records before a lawyer can
-        see it. That layer is built, and not yet switched on for firms.
+        see it.
       </p>
     </>
   );
