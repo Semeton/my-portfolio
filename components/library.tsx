@@ -1,6 +1,6 @@
 import Image from "next/image";
 import BookCover from "@/components/book-cover";
-import { Row } from "@/components/row";
+import { PageTitle, Row } from "@/components/row";
 
 type Book = {
   title: string;
@@ -69,13 +69,8 @@ const lectures = [
 const linkClass =
   "text-[hsl(var(--brand))] underline-offset-4 hover:underline";
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h3 className="mb-4 text-sm text-muted-foreground">{title}</h3>
-      {children}
-    </div>
-  );
+function Shelf({ title, children }: { title: string; children: React.ReactNode }) {
+  return <Row label={<h2 className="font-semibold">{title}</h2>}>{children}</Row>;
 }
 
 function Music() {
@@ -238,21 +233,24 @@ function Lectures() {
 }
 
 /** Music, books and lectures I really like. Only favourites belong here. */
-export default function Favourites() {
+export default function Library() {
   return (
-    <Row id="favourites" label={<h2 className="font-semibold">Music, books and lectures</h2>}>
-      <div className="space-y-12">
-        <p>Not everything I&apos;ve heard, read or watched, just the ones I really like.</p>
-        <Group title="Music">
-          <Music />
-        </Group>
-        <Group title="Books">
-          <Bookshelf />
-        </Group>
-        <Group title="Lectures">
-          <Lectures />
-        </Group>
-      </div>
-    </Row>
+    <>
+      <PageTitle title="Library">
+        <p>
+          Music, books and lectures. Not everything I&apos;ve heard, read or
+          watched, just the ones I really like.
+        </p>
+      </PageTitle>
+      <Shelf title="Music">
+        <Music />
+      </Shelf>
+      <Shelf title="Books">
+        <Bookshelf />
+      </Shelf>
+      <Shelf title="Lectures">
+        <Lectures />
+      </Shelf>
+    </>
   );
 }

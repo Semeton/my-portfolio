@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Favourites from "@/components/favourites";
 import { PageTitle, Row } from "@/components/row";
 
 const linkClass =
@@ -322,7 +321,6 @@ export default function Background() {
       <Software />
       <Now />
       <Outside />
-      <Favourites />
     </div>
   );
 }
