@@ -8,6 +8,7 @@ const links = [
   { label: "Work", href: "/work" },
   { label: "Case studies", href: "/projects" },
   { label: "Writing", href: "/writing" },
+  { label: "Library", href: "/library" },
   { label: "About", href: "/about" },
   { label: "Résumé", href: "/semeton-balogun-resume.pdf", external: true },
 ];
