@@ -5,7 +5,8 @@ import { Row } from "@/components/row";
 type Book = {
   title: string;
   by: string;
-  note?: string;
+  /** Marks the book with a ribbon. */
+  favourite?: boolean;
   /** Open Library work ID, for the link. */
   work: string;
   /** Open Library cover ID, and the picture's size in pixels. */
@@ -16,7 +17,7 @@ const books: Book[] = [
   {
     title: "The Big Picture",
     by: "Sean Carroll",
-    note: "Almost certainly the best book I've read.",
+    favourite: true,
     work: "OL17599854W",
     cover: { id: 7885928, width: 331, height: 500 },
   },
@@ -53,7 +54,7 @@ const books: Book[] = [
   {
     title: "Genius: The Life and Science of Richard Feynman",
     by: "James Gleick",
-    note: "One of my favourites.",
+    favourite: true,
     work: "OL15898W",
     cover: { id: 417398, width: 336, height: 490 },
   },
@@ -107,8 +108,28 @@ function Plank() {
   );
 }
 
+/** A bookmark ribbon over the top of the cover, for the books I like most. */
+function Ribbon() {
+  return (
+    <span title="A favourite" className="absolute -top-1.5 right-2.5">
+      <svg
+        aria-hidden
+        viewBox="0 0 16 30"
+        className="h-[30px] w-4 fill-[#f5b82e] drop-shadow-[0_2px_2px_rgb(0_0_0/0.5)]"
+      >
+        <path d="M0 0h16v30l-8-7-8 7z" />
+        <path
+          className="fill-black"
+          d="m8 6 1.5 3.1 3.4.5-2.5 2.4.6 3.4L8 13.8l-3 1.6.6-3.4-2.5-2.4 3.4-.5z"
+        />
+      </svg>
+      <span className="sr-only">A favourite.</span>
+    </span>
+  );
+}
+
 function BookOnShelf({ book }: { book: Book }) {
-  const { title, by, note, work, cover } = book;
+  const { title, by, favourite, work, cover } = book;
   return (
     <li className="flex flex-col">
       <a
@@ -118,13 +139,14 @@ function BookOnShelf({ book }: { book: Book }) {
         className="group flex flex-1 flex-col"
       >
         <span className="flex aspect-[4/5] items-end justify-center px-3 sm:aspect-[3/4]">
-          <span className="block w-full max-w-[128px] transition-transform duration-200 motion-safe:group-hover:-translate-y-1.5">
+          <span className="relative block w-full max-w-[128px] transition-transform duration-200 motion-safe:group-hover:-translate-y-1.5">
             <BookCover
               src={`https://covers.openlibrary.org/b/id/${cover.id}-L.jpg`}
               title={title}
               width={cover.width}
               height={cover.height}
             />
+            {favourite && <Ribbon />}
           </span>
         </span>
         <Plank />
@@ -133,7 +155,6 @@ function BookOnShelf({ book }: { book: Book }) {
             {title}
           </span>
           <span className="mt-1 block text-muted-foreground">{by}</span>
-          {note && <span className="mt-1 block">{note}</span>}
         </span>
       </a>
     </li>
